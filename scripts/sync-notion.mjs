@@ -48,6 +48,9 @@ const PATH_BY_PAGE_ID = {
   '41fac9a9-f88b-808d-aedf-f8d7eef69872': { stage: 'deep-rl', order: 1 }, // 确定性策略与随机策略
   '421ac9a9-f88b-80ac-abeb-e46ef2020e9a': { stage: 'deep-rl', order: 2 }, // DQN
   '426ac9a9-f88b-801b-9e60-dccfc6a28c37': { stage: 'deep-rl', order: 3 }, // DDPG 和 TD3
+  '3cbac9a9-f88b-80a1-99a0-c14f0cde64af': { stage: 'kl', order: 1 }, // KL 散度的数学定义和工程实现
+  '3c3ac9a9-f88b-80b6-8ac4-f9dfe51644d3': { stage: 'kl', order: 2 }, // KL in reward vs. KL in loss
+  '3d4ac9a9-f88b-8010-b914-e141fa4b814c': { stage: 'engineering', order: 1 }, // Harbor
 };
 // 分享卡片/SEO 用的手写摘要；没配就退回自动截取
 const DESCRIPTION_BY_PAGE_ID = {
@@ -63,6 +66,12 @@ const DESCRIPTION_BY_PAGE_ID = {
     '从 DDPG 的 actor-critic、target network 和软更新，讲到 TD3 的三个修正：clipped double Q、延迟策略更新和 target policy smoothing。',
   '41fac9a9-f88b-80db-bd9f-ca95bd945cfb':
     'Deep RL 的入口：确定性策略与随机策略、DQN、DDPG 和改进版 TD3。',
+  '3cbac9a9-f88b-80a1-99a0-c14f0cde64af':
+    '从 KL 散度的数学定义与采样估计，讲到工程实现，以及 RLHF 里的参考分布约束。',
+  '3c3ac9a9-f88b-80b6-8ac4-f9dfe51644d3':
+    '对比 PPO / RLHF 把 KL 惩罚放进 reward、GRPO 写进 loss 的两种做法，并补上从 vanilla PG 到 PPO 的视角。',
+  '3d4ac9a9-f88b-8010-b914-e141fa4b814c':
+    'Harbor 是面向 Agent 的容器化执行与评测框架：把任务、环境、验证器、并发调度和训练轨迹统一起来。',
 };
 // 只列清单、不写文件：npm run sync -- --list
 const LIST_ONLY = process.argv.includes('--list');

@@ -17,9 +17,19 @@ export const pathStages = [
     description: '从策略梯度出发，继续探索 Actor-Critic、GAE 与 PPO。',
   },
   {
+    id: 'kl',
+    title: 'KL 与策略约束',
+    description: '从 KL 散度的定义与工程实现，到 PPO / RLHF / GRPO 里把它放进 reward 还是 loss。',
+  },
+  {
     id: 'deep-rl',
     title: '走向深度 RL',
     description: '从确定性策略与随机策略出发，看 DQN 如何学最优 Q，再看 DDPG 和 TD3 如何在连续动作里做 actor-critic。',
+  },
+  {
+    id: 'engineering',
+    title: 'Agent 与工程',
+    description: '从算法走向真实系统：用 Harbor 统一任务、环境、评测与训练轨迹。',
   },
 ] as const;
 
