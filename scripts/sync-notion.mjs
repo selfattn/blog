@@ -44,6 +44,10 @@ const PATH_BY_PAGE_ID = {
   '3cbac9a9-f88b-80ca-9370-d123f8e16a7d': { stage: 'policy', order: 6 }, // vanilla PG 到 PPO
   '40bac9a9-f88b-807c-a46a-e8af776a6194': { stage: 'policy', order: 7 }, // TRPO
   '415ac9a9-f88b-8037-8fc7-f2899ee94897': { stage: 'policy', order: 8 }, // PPO
+  '41fac9a9-f88b-80db-bd9f-ca95bd945cfb': { stage: 'deep-rl', order: 0 }, // Deep RL 总览
+  '41fac9a9-f88b-808d-aedf-f8d7eef69872': { stage: 'deep-rl', order: 1 }, // 确定性策略与随机策略
+  '421ac9a9-f88b-80ac-abeb-e46ef2020e9a': { stage: 'deep-rl', order: 2 }, // DQN
+  '426ac9a9-f88b-801b-9e60-dccfc6a28c37': { stage: 'deep-rl', order: 3 }, // DDPG 和 TD3
 };
 // 分享卡片/SEO 用的手写摘要；没配就退回自动截取
 const DESCRIPTION_BY_PAGE_ID = {
@@ -55,6 +59,10 @@ const DESCRIPTION_BY_PAGE_ID = {
     '从 policy 的定义讲到确定性策略与随机策略，拆开 categorical 和 diagonal Gaussian 的采样、log-likelihood 与代码实现。',
   '421ac9a9-f88b-80ac-abeb-e46ef2020e9a':
     '从 Q-learning 的最优 Q 与 Bellman target 讲到 DQN：replay buffer、target network、epsilon-greedy 探索，以及完整 loss。',
+  '426ac9a9-f88b-801b-9e60-dccfc6a28c37':
+    '从 DDPG 的 actor-critic、target network 和软更新，讲到 TD3 的三个修正：clipped double Q、延迟策略更新和 target policy smoothing。',
+  '41fac9a9-f88b-80db-bd9f-ca95bd945cfb':
+    'Deep RL 的入口：确定性策略与随机策略、DQN、DDPG 和改进版 TD3。',
 };
 // 只列清单、不写文件：npm run sync -- --list
 const LIST_ONLY = process.argv.includes('--list');
