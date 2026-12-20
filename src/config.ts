@@ -1,5 +1,5 @@
 export const siteConfig = {
-  title: '从直觉到公式',
+  title: '自注意',
   description: '强化学习、Agent 系统与工程实践',
   author: 'zhangjiancheng',
   lang: 'zh-CN',
