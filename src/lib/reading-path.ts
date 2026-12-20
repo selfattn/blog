@@ -27,6 +27,11 @@ export const pathStages = [
     description: '从确定性策略与随机策略出发，看 DQN 如何学最优 Q，再看 DDPG 和 TD3 如何在连续动作里做 actor-critic。',
   },
   {
+    id: 'rl-infra',
+    title: 'RL Infra',
+    description: '从 MoE 的路由一致性出发，理解 PPO 训练里 R2 与 R3 的 Routing Replay。',
+  },
+  {
     id: 'engineering',
     title: 'Agent 与工程',
     description: '从算法走向真实系统：用 Harbor 统一任务、环境、评测与训练轨迹。',
