@@ -19,7 +19,7 @@ $$
 r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{\text{old}}}(a_t\mid s_t)}=\exp\left(\log\pi_\theta(a_t\mid s_t)-\log\pi_{\theta_{\text{old}}}(a_t\mid s_t)\right)
 $$
 
-其中，\(\theta_{\text{old}}\) 是采集 rollout 时使用的旧策略参数，\(\theta\) 是当前正在优化的策略参数。
+其中，$\theta_{\text{old}}$ 是采集 rollout 时使用的旧策略参数，$\theta$ 是当前正在优化的策略参数。
 
 如果新旧策略在重算 log-prob 时将同一个 token 路由到了不同专家，概率差异中就会混入离散路由变化带来的扰动。即使模型参数只发生了小幅更新，PPO ratio 也可能明显偏离 1，进而频繁触发 clipping。重要性采样只能修正策略概率分布的变化，无法消除由不一致路由引入的计算偏差。
 
@@ -54,20 +54,20 @@ rollout 通常由 vLLM、SGLang 等推理引擎以自回归方式生成。旧策
 2. 降低单次前向、反向传播的显存需求；
 3. 利用 mini-batch SGD 获得更平滑、可控的参数更新。
 
-训练 epoch 也不能无限增加。参数离采集数据时使用的 \(\theta_{\text{old}}\) 越远，数据的 off-policy 程度越高，PPO 的重要性采样方差也越大。
+训练 epoch 也不能无限增加。参数离采集数据时使用的 $\theta_{\text{old}}$ 越远，数据的 off-policy 程度越高，PPO 的重要性采样方差也越大。
 
 ## 3. PPO 中需要对齐的三次计算
 
 这里涉及三次策略概率计算：
 
-1. **Rollout 推理**：推理引擎使用 \(\theta_{\text{old}}\) 自回归生成 token；
-2. **旧策略重算**：训练引擎使用 \(\theta_{\text{old}}\)，通过 teacher forcing 计算生成 token 的旧 log-prob；
-3. **当前策略前向**：训练引擎使用更新中的 \(\theta\)（也可记作 \(\theta_{\text{new}}\)），通过 teacher forcing 计算新 log-prob。
+1. **Rollout 推理**：推理引擎使用 $\theta_{\text{old}}$ 自回归生成 token；
+2. **旧策略重算**：训练引擎使用 $\theta_{\text{old}}$，通过 teacher forcing 计算生成 token 的旧 log-prob；
+3. **当前策略前向**：训练引擎使用更新中的 $\theta$（也可记作 $\theta_{\text{new}}$），通过 teacher forcing 计算新 log-prob。
 
 这三次计算可能因为以下原因产生不同的 MoE 路由：
 
 - 推理引擎与训练引擎的实现、数值精度或并行方式不同；
-- \(\theta_{\text{old}}\) 与更新后的 \(\theta_{\text{new}}\) 参数不同；
+- $\theta_{\text{old}}$ 与更新后的 $\theta_{\text{new}}$ 参数不同；
 - router 分数接近决策边界时，微小的数值差异就可能改变 Top-K 专家选择。
 
 ## 4. R2 与 R3
@@ -75,4 +75,4 @@ rollout 通常由 vLLM、SGLang 等推理引擎以自回归方式生成。旧策
 按照本文使用的定义：
 
 - **R3（Rollout Routing Replay）**：记录 rollout 推理时的路由，并在训练引擎重算旧策略 log-prob 时复用。它主要解决推理引擎与训练引擎之间的路由不一致。
-- **R2（Vanilla Routing Replay）**：记录训练引擎使用 \(\theta_{\text{old}}\) 计算时的路由，并在 \(\theta_{\text{new}}\) 前向时复用。它主要解决参数更新前后新旧策略的路由不一致。
+- **R2（Vanilla Routing Replay）**：记录训练引擎使用 $\theta_{\text{old}}$ 计算时的路由，并在 $\theta_{\text{new}}$ 前向时复用。它主要解决参数更新前后新旧策略的路由不一致。
