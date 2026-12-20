@@ -76,7 +76,3 @@ rollout 通常由 vLLM、SGLang 等推理引擎以自回归方式生成。旧策
 
 - **R3（Rollout Routing Replay）**：记录 rollout 推理时的路由，并在训练引擎重算旧策略 log-prob 时复用。它主要解决推理引擎与训练引擎之间的路由不一致。
 - **R2（Vanilla Routing Replay）**：记录训练引擎使用 \(\theta_{\text{old}}\) 计算时的路由，并在 \(\theta_{\text{new}}\) 前向时复用。它主要解决参数更新前后新旧策略的路由不一致。
-
-## 参考
-
-- [小红书原文：RL infra中的 R2 和 R3](https://www.xiaohongshu.com/explore/6a870f6e000000003b017287)
