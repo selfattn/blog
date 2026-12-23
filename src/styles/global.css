@@ -1063,7 +1063,7 @@ a.tag:hover {
 
 /* KaTeX */
 .prose .katex {
-  font-size: 1.12em;
+  font-size: 1.21em;
   white-space: nowrap;
 }
 
@@ -1073,7 +1073,11 @@ a.tag:hover {
 }
 
 .prose .katex-display {
-  margin: 1.5em 0;
+  width: min(980px, calc(100vw - 48px));
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  margin-left: calc(50% - min(490px, 50vw - 24px));
+  margin-right: 0;
   padding: 0.3em 0;
   overflow-x: auto;
   overflow-y: hidden;
