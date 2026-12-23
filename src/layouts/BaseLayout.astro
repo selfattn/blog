@@ -14,15 +14,15 @@ const pageTitle = title === siteConfig.title ? siteConfig.title : `${title} · $
 const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
-<html lang={siteConfig.lang} class="dark" data-base={base}>
+<html lang={siteConfig.lang} data-base={base}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg?v=4`} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#efe6d5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL;
     <meta name="generator" content={Astro.generator} />
     <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href={`${base}rss.xml`} />
     <script is:inline>
-      // 在首帧绘制前确定主题，避免闪烁（默认深色）
+      // 在首帧绘制前确定主题，避免闪烁（默认暖纸浅色）
       (function () {
         var stored = null;
         try {
@@ -45,7 +45,7 @@ const base = import.meta.env.BASE_URL;
         } catch (e) {
           /* 忽略 */
         }
-        var dark = forced ? forced === 'dark' : stored ? stored === 'dark' : true;
+        var dark = forced ? forced === 'dark' : stored ? stored === 'dark' : false;
         var root = document.documentElement;
         if (dark) {
           root.classList.add('dark');

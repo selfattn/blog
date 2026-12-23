@@ -5,6 +5,7 @@ import { formatDate, readingTime, getPosts } from '../utils';
 import { tagSlug } from '../lib/tags';
 import type { PostEntry } from '../types';
 import { getReadingPath } from '../lib/reading-path';
+import { siteConfig } from '../config';
 import 'katex/dist/katex.min.css';
 
 interface Props {
@@ -30,14 +31,16 @@ const next = pathIndex >= 0 ? pathPosts[pathIndex + 1] : undefined;
     <a class="back-link" href={base}>← 全部文章</a>
 
     <header class="post-header">
+      <h1>{title}</h1>
       <div class="post-kicker">
+        <span class="post-author">{siteConfig.author}</span>
+        <span class="dot"></span>
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
         <span class="dot"></span>
         <span>{readingTime(post.body)}</span>
         <span class="dot"></span>
         <span class="page-views">阅读 <span id="vercount_value_page_pv">–</span></span>
       </div>
-      <h1>{title}</h1>
       {showLede && <p class="post-lede">{description}</p>}
       {
         tags.length > 0 && (

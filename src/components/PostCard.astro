@@ -10,7 +10,6 @@ interface Props {
 const { post, index } = Astro.props;
 const { title, description, pubDate, tags } = post.data;
 const base = import.meta.env.BASE_URL;
-const number = String(index + 1).padStart(2, '0');
 ---
 <a
   href={`${base}${post.id}/`}
@@ -18,12 +17,9 @@ const number = String(index + 1).padStart(2, '0');
   style={`--i: ${index}`}
 >
   <div class="post-card-top">
-    <span class="post-index">{number}</span>
-    <span class="dot"></span>
     <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
     <span class="dot"></span>
     <span>{readingTime(post.body)}</span>
-    <span class="post-arrow" aria-hidden="true">↗</span>
   </div>
   <h2>{title}</h2>
   {description && <p class="post-desc">{description}</p>}
@@ -36,7 +32,4 @@ const number = String(index + 1).padStart(2, '0');
       </div>
     )
   }
-  <span class="post-read">
-    阅读笔记 <span aria-hidden="true">→</span>
-  </span>
 </a>
