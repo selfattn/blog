@@ -345,6 +345,27 @@ function separateBlocks(text) {
 }
 
 /**
+ * Notion 导出的子页面链接会各占一行，但没有空行。
+ * Markdown 会把连续几行合并成一个段落，于是总览页的文章链接会挤在一起。
+ */
+function separateStandaloneLinks(text) {
+  const lines = text.split('\n');
+  const result = [];
+  let inCode = false;
+
+  for (const line of lines) {
+    if (line.trimStart().startsWith('```')) inCode = !inCode;
+    if (!inCode && /^\s*(?:!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\))\s*$/.test(line)) {
+      result.push(line, '');
+    } else {
+      result.push(line);
+    }
+  }
+
+  return result.join('\n').replace(/\n{3,}/g, '\n\n');
+}
+
+/**
  * Notion 导出的 Markdown 在“加粗/斜体跨行内公式”时会把 ** 和 $...$ 交错，
  * 例如 **旧策略的状态分布 **$d_\pi$** 来近似**，浏览器不会把它当强调。
  * 这里把紧贴 $...$ 的强调标记挪到公式外侧，修成合法 Markdown。
@@ -456,7 +477,8 @@ function normalizeMarkdown(markdown) {
   output = repairEmphasisAroundMath(output);
   output = sanitizeMath(output);
 
-  return separateBlocks(output).trim();
+  output = separateBlocks(output).trim();
+  return separateStandaloneLinks(output).trim();
 }
 
 function imageExtension(contentType, url) {  const map = {
@@ -776,6 +798,21 @@ async function main() {
       const indent = '  '.repeat(entry.depth);
       const marker = entry.depth > 0 ? '↳' : meta.matchedExisting ? '↺ 覆盖' : '+';
       console.log(`  ${indent}${marker} ${meta.title}`);
+    }
+
+    // 同名 slug 会按写入顺序加 -2 后缀；先在这里定下来，
+    // 子页面链接才能指向最终文件名，而不是互相覆盖。
+    const reservedSlugs = new Set();
+    for (const { meta } of posts) {
+      const baseSlug = meta.slug;
+      let slug = baseSlug;
+      let suffix = 2;
+      while (reservedSlugs.has(slug)) {
+        slug = `${baseSlug}-${suffix}`;
+        suffix += 1;
+      }
+      reservedSlugs.add(slug);
+      meta.slug = slug;
     }
 
     PAGE_SLUGS = new Map(posts.map(({ meta }) => [meta.id.replace(/-/g, ''), meta.slug]));

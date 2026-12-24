@@ -1974,15 +1974,23 @@ a.tag:hover {
   }
 }
 
-/* 每个阶段标题下的汇总入口 */
-.path-stage-overview {
+/* 每个阶段标题下的汇总入口和介绍同一行 */
+.path-stage .path-stage-summary {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 10px;
+  gap: 4px 12px;
+  max-width: none;
   margin-top: 10px !important;
   font-size: 14px !important;
-  line-height: 1.6;
+  line-height: 1.7;
+}
+
+.path-stage-overview {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
 }
 
 .path-stage-overview > span {
@@ -2009,6 +2017,12 @@ a.tag:hover {
   margin-left: 2px;
   color: var(--accent);
   font-size: 0.86em;
+}
+
+.path-stage-overview + .path-stage-description::before {
+  content: '\00b7';
+  margin-right: 8px;
+  color: var(--muted);
 }
 
 @media (max-width: 480px) {

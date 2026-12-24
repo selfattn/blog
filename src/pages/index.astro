@@ -48,16 +48,18 @@ const updated = latest
                 <h3>{stage.title}</h3>
                 <span class="path-count">{stage.posts.length} 篇</span>
               </div>
-              {stage.overview && (
-                <p class="path-stage-overview">
-                  <span>总览</span>
-                  <a href={`${base}${stage.overview.id}/`}>
-                    {stage.overview.data.title}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </p>
-              )}
-              <p>{stage.description}</p>
+              <p class="path-stage-summary">
+                {stage.overview && (
+                  <span class="path-stage-overview">
+                    <span>总览</span>
+                    <a href={`${base}${stage.overview.id}/`}>
+                      {stage.overview.data.title}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </span>
+                )}
+                <span class="path-stage-description">{stage.description}</span>
+              </p>
               <ul>
                 {stage.posts.map((post) => (
                   <li>
