@@ -1974,6 +1974,46 @@ a.tag:hover {
   }
 }
 
+/* 阅读路径开头：三篇总览 */
+.path-overviews {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 16px;
+  margin: -4px 0 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.path-overviews-label {
+  flex: none;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.path-overviews-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.path-overviews a {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.path-overviews a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
 @media (max-width: 480px) {
   .logo-text {
     display: inline;

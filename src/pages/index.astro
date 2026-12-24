@@ -3,11 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { siteConfig } from '../config';
 import { getPosts } from '../utils';
-import { getReadingPath } from '../lib/reading-path';
+import { getReadingOverviews, getReadingPath } from '../lib/reading-path';
 
 const posts = await getPosts();
 const readingPath = getReadingPath(posts);
-const pathCount = readingPath.reduce((total, stage) => total + stage.posts.length, 0);
+const overviews = getReadingOverviews(posts);
+const pathCount =
+  readingPath.reduce((total, stage) => total + stage.posts.length, 0) + overviews.length;
 const base = import.meta.env.BASE_URL;
 const latest = posts[0]?.data.pubDate;
 const updated = latest
@@ -36,6 +38,18 @@ const updated = latest
         <h2 id="reading-path-title">从这里开始</h2>
         <span>{readingPath.length} 个阶段 · {pathCount} 篇</span>
       </div>
+      {
+        overviews.length > 0 && (
+          <div class="path-overviews">
+            <span class="path-overviews-label">总览</span>
+            <div class="path-overviews-links">
+              {overviews.map((post) => (
+                <a href={`${base}${post.id}/`}>{post.data.title}</a>
+              ))}
+            </div>
+          </div>
+        )
+      }
       <ol class="path-stages">
         {readingPath.map((stage, index) => (
           <li class="path-stage">

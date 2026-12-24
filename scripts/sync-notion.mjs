@@ -36,16 +36,15 @@ const TEMPLATE_DEMO_SLUG = /^(?:example-\d+|guide)$/i;
 const INCLUDE_DEMOS = process.env.NOTION_INCLUDE_DEMOS === '1';
 // 阅读路径：Notion 页面 ID -> 阶段/顺序。用页面 ID 而不是 slug，改标题也不会断。
 const PATH_BY_PAGE_ID = {
-  '244ac9a9-f88b-8093-8158-fcab733848b3': { stage: 'overview', order: 1 }, // RL 总览
   '3b7ac9a9-f88b-807e-b4bf-d891d0e55c35': { stage: 'policy', order: 1 }, // Policy Gradient
   '403ac9a9-f88b-80e5-888a-de325db930a2': { stage: 'policy', order: 2 }, // 策略梯度推导
   '3e0ac9a9-f88b-80ef-845c-c7615704c749': { stage: 'policy', order: 3 }, // 降低 Reinforce 方差
   '3e1ac9a9-f88b-806f-9bcf-de3e1af1ce80': { stage: 'policy', order: 4 }, // Actor-Critic
   '404ac9a9-f88b-80ff-8c4d-d400b5ff5367': { stage: 'policy', order: 5 }, // N-step TD 与 GAE
-  '3cbac9a9-f88b-80ca-9370-d123f8e16a7d': { stage: 'policy', order: 0 }, // Policy Gradient 总览
+  '3cbac9a9-f88b-80ca-9370-d123f8e16a7d': { stage: 'overview', order: 2 }, // Policy Gradient 总览
   '40bac9a9-f88b-807c-a46a-e8af776a6194': { stage: 'policy', order: 7 }, // TRPO
   '415ac9a9-f88b-8037-8fc7-f2899ee94897': { stage: 'policy', order: 8 }, // PPO
-  '41fac9a9-f88b-80db-bd9f-ca95bd945cfb': { stage: 'deep-rl', order: 0 }, // Deep RL 总览
+  '41fac9a9-f88b-80db-bd9f-ca95bd945cfb': { stage: 'overview', order: 3 }, // Deep RL 总览
   '41fac9a9-f88b-808d-aedf-f8d7eef69872': { stage: 'deep-rl', order: 1 }, // 确定性策略与随机策略
   '421ac9a9-f88b-80ac-abeb-e46ef2020e9a': { stage: 'deep-rl', order: 2 }, // DQN
   '426ac9a9-f88b-801b-9e60-dccfc6a28c37': { stage: 'deep-rl', order: 3 }, // DDPG 和 TD3
@@ -55,8 +54,6 @@ const PATH_BY_PAGE_ID = {
 };
 // 分享卡片/SEO 用的手写摘要；没配就退回自动截取
 const DESCRIPTION_BY_PAGE_ID = {
-  '244ac9a9-f88b-8093-8158-fcab733848b3':
-    'RL 总览：从 KL 与 Harbor，到 Policy Gradient 和 Deep RL 的入口。',
   '3cbac9a9-f88b-80ca-9370-d123f8e16a7d':
     'Policy Gradient 系列总览：从 Reinforce、Actor-Critic、GAE 到 TRPO 和 PPO。',
   '40bac9a9-f88b-807c-a46a-e8af776a6194':
@@ -653,23 +650,6 @@ async function getPageTitle(pageId) {
   }
 }
 
-/** 根页面本身也是一张总览页，和子页面一起参与同步。 */
-async function getRootPageEntry(pageId, title) {
-  try {
-    const page = await notion(`/pages/${pageId}`);
-    return {
-      id: pageId,
-      title,
-      createdAt: page.created_time,
-      updatedAt: page.last_edited_time,
-      depth: 0,
-      tags: [title],
-    };
-  } catch {
-    return null;
-  }
-}
-
 /** 递归取页面树里的子页面，按 Notion 里的顺序返回。 */
 async function getChildPages(rootPageId, depth = 0, ancestors = []) {
   if (depth > 5) return [];
@@ -768,9 +748,7 @@ async function main() {
 
   if (treeMode) {
     const rootTitle = await getPageTitle(rootPageId);
-    const rootEntry = await getRootPageEntry(rootPageId, rootTitle);
     const entries = await getChildPages(rootPageId, 0, [rootTitle]);
-    if (rootEntry) entries.unshift(rootEntry);
     console.log(`  读取 ${entries.length} 个页面（含嵌套子页面），根标签：${rootTitle}`);
 
     if (LIST_ONLY) {
