@@ -41,10 +41,10 @@ const PATH_BY_PAGE_ID = {
   '3e0ac9a9-f88b-80ef-845c-c7615704c749': { stage: 'policy', order: 3 }, // 降低 Reinforce 方差
   '3e1ac9a9-f88b-806f-9bcf-de3e1af1ce80': { stage: 'policy', order: 4 }, // Actor-Critic
   '404ac9a9-f88b-80ff-8c4d-d400b5ff5367': { stage: 'policy', order: 5 }, // N-step TD 与 GAE
-  '3cbac9a9-f88b-80ca-9370-d123f8e16a7d': { stage: 'overview', order: 2 }, // Policy Gradient 总览
+  '3cbac9a9-f88b-80ca-9370-d123f8e16a7d': { stage: 'policy', order: 0 }, // Policy Gradient 总览
   '40bac9a9-f88b-807c-a46a-e8af776a6194': { stage: 'policy', order: 7 }, // TRPO
   '415ac9a9-f88b-8037-8fc7-f2899ee94897': { stage: 'policy', order: 8 }, // PPO
-  '41fac9a9-f88b-80db-bd9f-ca95bd945cfb': { stage: 'overview', order: 3 }, // Deep RL 总览
+  '41fac9a9-f88b-80db-bd9f-ca95bd945cfb': { stage: 'deep-rl', order: 0 }, // Deep RL 总览
   '41fac9a9-f88b-808d-aedf-f8d7eef69872': { stage: 'deep-rl', order: 1 }, // 确定性策略与随机策略
   '421ac9a9-f88b-80ac-abeb-e46ef2020e9a': { stage: 'deep-rl', order: 2 }, // DQN
   '426ac9a9-f88b-801b-9e60-dccfc6a28c37': { stage: 'deep-rl', order: 3 }, // DDPG 和 TD3

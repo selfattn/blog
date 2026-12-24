@@ -3,13 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { siteConfig } from '../config';
 import { getPosts } from '../utils';
-import { getReadingOverviews, getReadingPath } from '../lib/reading-path';
+import { getReadingPath } from '../lib/reading-path';
 
 const posts = await getPosts();
 const readingPath = getReadingPath(posts);
-const overviews = getReadingOverviews(posts);
-const pathCount =
-  readingPath.reduce((total, stage) => total + stage.posts.length, 0) + overviews.length;
+const pathCount = readingPath.reduce(
+  (total, stage) => total + stage.posts.length + (stage.overview ? 1 : 0),
+  0,
+);
 const base = import.meta.env.BASE_URL;
 const latest = posts[0]?.data.pubDate;
 const updated = latest
@@ -38,18 +39,6 @@ const updated = latest
         <h2 id="reading-path-title">从这里开始</h2>
         <span>{readingPath.length} 个阶段 · {pathCount} 篇</span>
       </div>
-      {
-        overviews.length > 0 && (
-          <div class="path-overviews">
-            <span class="path-overviews-label">总览</span>
-            <div class="path-overviews-links">
-              {overviews.map((post) => (
-                <a href={`${base}${post.id}/`}>{post.data.title}</a>
-              ))}
-            </div>
-          </div>
-        )
-      }
       <ol class="path-stages">
         {readingPath.map((stage, index) => (
           <li class="path-stage">
@@ -59,6 +48,15 @@ const updated = latest
                 <h3>{stage.title}</h3>
                 <span class="path-count">{stage.posts.length} 篇</span>
               </div>
+              {stage.overview && (
+                <p class="path-stage-overview">
+                  <span>总览</span>
+                  <a href={`${base}${stage.overview.id}/`}>
+                    {stage.overview.data.title}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              )}
               <p>{stage.description}</p>
               <ul>
                 {stage.posts.map((post) => (

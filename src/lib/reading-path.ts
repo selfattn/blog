@@ -35,17 +35,17 @@ export const pathStages = [
 
 export function getReadingPath(posts: PostEntry[]) {
   return pathStages
-    .map((stage) => ({
-      ...stage,
-      posts: posts
+    .map((stage) => {
+      const stagePosts = posts
         .filter((post) => post.data.pathStage === stage.id)
-        .sort((a, b) => (a.data.pathOrder ?? 999) - (b.data.pathOrder ?? 999)),
-    }))
-    .filter((stage) => stage.posts.length > 0);
-}
+        .sort((a, b) => (a.data.pathOrder ?? 999) - (b.data.pathOrder ?? 999));
+      const overview = stagePosts.find((post) => (post.data.pathOrder ?? 999) === 0);
 
-export function getReadingOverviews(posts: PostEntry[]) {
-  return posts
-    .filter((post) => post.data.pathStage === 'overview')
-    .sort((a, b) => (a.data.pathOrder ?? 999) - (b.data.pathOrder ?? 999));
+      return {
+        ...stage,
+        overview,
+        posts: stagePosts.filter((post) => post !== overview),
+      };
+    })
+    .filter((stage) => stage.posts.length > 0 || stage.overview);
 }
