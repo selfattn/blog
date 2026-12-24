@@ -2,6 +2,11 @@ import type { PostEntry } from '../types';
 
 export const pathStages = [
   {
+    id: 'overview',
+    title: 'RL 总览',
+    description: '先看整张地图：KL、Harbor、Policy Gradient 与 Deep RL 的入口。',
+  },
+  {
     id: 'basics',
     title: '从直觉入门',
     description: '先用三个问题认识强化学习。',
