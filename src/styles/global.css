@@ -2012,13 +2012,6 @@ a.tag:hover {
   text-decoration: none;
 }
 
-.path-stage-overview a span {
-  display: inline;
-  margin-left: 2px;
-  color: var(--accent);
-  font-size: 0.86em;
-}
-
 .path-stage-overview + .path-stage-description::before {
   content: '\00b7';
   margin-right: 8px;

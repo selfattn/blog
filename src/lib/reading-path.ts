@@ -4,7 +4,7 @@ export const pathStages = [
   {
     id: 'experiments',
     title: '从直觉入门，动手看实验',
-    description: '先用三个问题认识强化学习，再动手看三个经典实验。',
+    description: 'RL 入门',
   },
   {
     id: 'policy',
